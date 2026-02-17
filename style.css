@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f1e8;
+    padding: 0;
+}
+
+.navbar {
+    background: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-icon {
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.nav-right {
+    position: relative;
+}
+
+.bell-icon {
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.bell-icon:hover {
+    transform: scale(1.1);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.reminder-panel {
+    position: fixed;
+    top: 60px;
+    right: -350px;
+    width: 320px;
+    background: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    max-height: 80vh;
+    overflow-y: auto;
+    transition: right 0.3s ease;
+    z-index: 99;
+}
+
+.reminder-panel.active {
+    right: 0;
+}
+
+.reminder-panel h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.reminder-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border-left: 3px solid #3498db;
+}
+
+.reminder-item.high {
+    border-left-color: #e74c3c;
+}
+
+.reminder-item.medium {
+    border-left-color: #f39c12;
+}
+
+.reminder-item.low {
+    border-left-color: #27ae60;
+}
+
+.title {
+    text-align: center;
+    font-size: 3rem;
+    font-family: 'Brush Script MT', cursive;
+    color: #2c3e50;
+    margin: 40px 0 30px;
+    font-weight: normal;
+}
+
+.add-card-btn {
+    display: block;
+    margin: 0 auto 30px;
+    padding: 12px 30px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-card-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 20px 40px;
+}
+
+.sticky-card {
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    min-height: 320px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.sticky-card:hover {
+    transform: translateY(-10px) rotate(2deg);
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.8rem;
+    color: #2c3e50;
+    font-weight: normal;
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+}
+
+.delete-card-btn {
+    background: rgba(231, 76, 60, 0.8);
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.delete-card-btn:hover {
+    background: #e74c3c;
+    transform: scale(1.1);
+}
+
+.tasks {
+    margin-bottom: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    color: #2c3e50;
+    position: relative;
+}
+
+.task-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-text {
+    cursor: pointer;
+    user-select: none;
+    word-break: break-word;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #7f8c8d;
+}
+
+.task-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.priority-badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.priority-badge.high {
+    background: #ffebee;
+    color: #e74c3c;
+}
+
+.priority-badge.medium {
+    background: #fff3e0;
+    color: #f39c12;
+}
+
+.priority-badge.low {
+    background: #e8f5e9;
+    color: #27ae60;
+}
+
+.reminder-time {
+    font-size: 0.7rem;
+    color: #7f8c8d;
+}
+
+.add-task-btn {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+}
+
+.add-task-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.close:hover {
+    color: #2c3e50;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+#modalAddBtn {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#modalAddBtn:hover {
+    background: #2980b9;
+}
+
+.yellow { background: #fef68a; }
+.pink { background: #ffc0e5; }
+.green { background: #a8e6cf; }
+.blue { background: #a8d8ea; }
+.purple { background: #d4a5ff; }
+.orange { background: #ffcc99; }
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .reminder-panel {
+        width: 100%;
+        right: -100%;
+    }
+}
